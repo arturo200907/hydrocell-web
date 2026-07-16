@@ -2,10 +2,20 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
+  Atom,
+  BatteryLow,
+  Brain,
   Droplets,
+  Dumbbell,
+  Flame,
+  HeartCrack,
+  Hourglass,
   MapPin,
-  Wind,
+  ShieldAlert,
+  ShieldCheck,
   Sparkles,
+  Wind,
+  Zap,
 } from "lucide-react";
 import { Container, Section, SectionHeader } from "@/components/ui/section";
 import { Reveal, RevealGroup, RevealItem } from "@/components/ui/reveal";
@@ -23,6 +33,68 @@ const esenciaBullets = [
   "La verdadera prevención comienza con decisiones conscientes.",
   "Invertir en salud es una elección inteligente, no un gasto.",
   "El agua contenida en plástico perdió su vitalidad; el agua viva se elige en casa.",
+];
+
+/**
+ * Efectos del estrés oxidativo. Solo asociaciones respaldadas por la
+ * literatura que ya cita la página de evidencia científica — se usa
+ * "se asocia / se relaciona", nunca promesas de curación.
+ */
+const oxidativeProblems = [
+  {
+    icon: Hourglass,
+    title: "Envejecimiento prematuro",
+    body: "El daño de los radicales libres acelera el deterioro de la piel y las células: es uno de los motores del envejecimiento.",
+  },
+  {
+    icon: BatteryLow,
+    title: "Fatiga constante",
+    body: "Células bajo estrés oxidativo producen menos energía. El cansancio deja de ser puntual y se vuelve rutina.",
+  },
+  {
+    icon: Flame,
+    title: "Inflamación crónica",
+    body: "El exceso de radicales libres alimenta procesos inflamatorios sostenidos, el terreno común de muchas enfermedades.",
+  },
+  {
+    icon: ShieldAlert,
+    title: "Defensas debilitadas",
+    body: "La oxidación desgasta el sistema inmune y deja al organismo más expuesto ante cualquier amenaza.",
+  },
+  {
+    icon: HeartCrack,
+    title: "Riesgo cardiovascular",
+    body: "La oxidación del colesterol y el daño en los vasos sanguíneos están asociados a problemas del corazón.",
+  },
+  {
+    icon: Brain,
+    title: "Desgaste cognitivo",
+    body: "El cerebro es especialmente sensible al estrés oxidativo, relacionado en los estudios con el deterioro neuronal.",
+  },
+];
+
+/** Para qué sirve el H₂ — mismos beneficios originales de la página Terapia con H₂. */
+const hydrogenAnswers = [
+  {
+    icon: Atom,
+    title: "Potente acción antioxidante",
+    body: "Neutraliza los radicales libres dañinos y protege las células del estrés oxidativo.",
+  },
+  {
+    icon: ShieldCheck,
+    title: "Reduce la inflamación",
+    body: "Ayuda a disminuir procesos inflamatorios en el organismo de forma natural.",
+  },
+  {
+    icon: Dumbbell,
+    title: "Mejora la recuperación física",
+    body: "Acelera la recuperación muscular y reduce la fatiga después del ejercicio.",
+  },
+  {
+    icon: Zap,
+    title: "Aumenta la energía y vitalidad",
+    body: "Optimiza la función celular mejorando los niveles de energía y el bienestar general.",
+  },
 ];
 
 /** Categorías para la rejilla de exploración (estructura tipo piurify). */
@@ -57,15 +129,15 @@ export default function HomePage() {
       <section className="relative overflow-hidden bg-mist-50 pb-20 pt-28 sm:pb-28 sm:pt-36 lg:pt-44">
         <Container className="relative">
           <div className="grid items-center gap-14 lg:grid-cols-2 lg:gap-16">
-            <div className="animate-fade-up">
+            <div className="animate-fade-up text-center lg:text-left">
               <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-primary-200 bg-white px-4 py-1.5 text-sm font-medium text-primary-700">
                 <Droplets className="h-4 w-4" aria-hidden="true" />
                 Innovación y bienestar en cada gota
               </p>
-              <h1 className="font-display text-4xl font-bold leading-[1.06] tracking-tight text-ink-900 sm:text-5xl lg:text-6xl">
+              <h1 className="font-display text-5xl font-bold leading-[1.06] tracking-tight text-ink-900 sm:text-5xl lg:text-6xl">
                 Hidrógeno para la vida
               </h1>
-              <p className="mt-6 max-w-lg text-lg leading-relaxed text-ink-500 sm:text-xl">
+              <p className="mx-auto mt-6 max-w-lg text-xl leading-relaxed text-ink-700 lg:mx-0">
                 Respira mejor, vive mejor. Conoce la tecnología Hydrocell de
                 hidrógeno molecular para tu agua y tu bienestar.
               </p>
@@ -111,6 +183,87 @@ export default function HomePage() {
       {/* ============ CONFIANZA ============ */}
       <Section tone="white" className="border-y border-line !py-14 sm:!py-16">
         <TrustBar />
+      </Section>
+
+      {/* ============ EL PROBLEMA: ESTRÉS OXIDATIVO ============ */}
+      <Section tone="mist">
+        <SectionHeader
+          eyebrow="El enemigo silencioso"
+          title="Lo que el estrés oxidativo le hace a tu cuerpo"
+          description="La contaminación, el estrés y los malos hábitos generan radicales libres que se acumulan sin que lo notes. La ciencia asocia ese desgaste — el estrés oxidativo — con muchos de los males de la vida moderna."
+        />
+        <RevealGroup
+          className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8"
+          stagger={0.05}
+        >
+          {oxidativeProblems.map((item) => (
+            <RevealItem
+              key={item.title}
+              className="rounded-card border border-line bg-white p-7 shadow-card sm:p-8"
+            >
+              <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-mist-100 text-ink-500">
+                <item.icon className="h-6 w-6" aria-hidden="true" />
+              </span>
+              <h3 className="mt-5 font-display text-lg font-semibold text-ink-900">
+                {item.title}
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-ink-500">
+                {item.body}
+              </p>
+            </RevealItem>
+          ))}
+        </RevealGroup>
+        <Reveal className="mt-12 text-center">
+          <Link
+            href="/evidencia_cientifica"
+            className="inline-flex items-center gap-1.5 text-base font-semibold text-primary-700 transition-colors hover:text-primary-600"
+          >
+            Consulta los estudios en nuestra sección de evidencia científica
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
+        </Reveal>
+      </Section>
+
+      {/* ============ LA RESPUESTA: HIDRÓGENO MOLECULAR ============ */}
+      <Section tone="primary-tint" className="!py-16 sm:!py-20">
+        <SectionHeader
+          eyebrow="La buena noticia"
+          title="El hidrógeno actúa donde empieza el problema"
+          description="Por ser el antioxidante más pequeño de la naturaleza, el H₂ llega hasta el interior de tus células y ayuda a neutralizar los radicales libres. Prevenir antes que curar empieza por lo que bebes y respiras."
+          className="!mb-10 sm:!mb-12"
+        />
+        <RevealGroup
+          className="mx-auto grid max-w-4xl grid-cols-1 gap-5 sm:grid-cols-2 lg:gap-6"
+          stagger={0.06}
+        >
+          {hydrogenAnswers.map((item) => (
+            <RevealItem
+              key={item.title}
+              className="flex items-start gap-4 rounded-card border border-line bg-white p-6 shadow-card"
+            >
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary-50 text-primary-600">
+                <item.icon className="h-5.5 w-5.5" aria-hidden="true" />
+              </span>
+              <div>
+                <h3 className="font-display text-base font-semibold text-ink-900">
+                  {item.title}
+                </h3>
+                <p className="mt-1 text-sm leading-relaxed text-ink-500">
+                  {item.body}
+                </p>
+              </div>
+            </RevealItem>
+          ))}
+        </RevealGroup>
+        <Reveal className="mt-10 text-center">
+          <Link
+            href="/terapia_con_h"
+            className="inline-flex h-14 items-center justify-center gap-2 rounded-btn bg-primary-600 px-8 text-base font-semibold text-white shadow-sm transition-[background-color,box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:bg-primary-700 hover:shadow-md"
+          >
+            Descubre la terapia con H₂
+            <ArrowRight className="h-5 w-5" aria-hidden="true" />
+          </Link>
+        </Reveal>
       </Section>
 
       {/* ============ EXPLORA POR CATEGORÍA ============ */}
