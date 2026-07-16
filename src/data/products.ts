@@ -159,7 +159,7 @@ export const products: Product[] = [
     tagline:
       "“La ciencia que transforma tu salud: el poder de las nanopartículas de hidrógeno en cada célula.”",
     description:
-      "Con el hidrogenador portátil Hidrolux disfrutas agua hidrogenada pura, compacta y elegante, lista para acompañarte en el trabajo, el gimnasio o tus viajes.",
+      "Con el hidrogenador portátil disfrutas agua hidrogenada pura, compacta y elegante, lista para acompañarte en el trabajo, el gimnasio o tus viajes.",
     image: "/images/products/hidrogenador_portati.png",
     featured: true,
     sections: [
