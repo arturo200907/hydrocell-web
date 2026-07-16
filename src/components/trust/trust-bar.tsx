@@ -1,4 +1,10 @@
-import { MapPin, MessageCircle, FlaskConical, HeartHandshake } from "lucide-react";
+import {
+  MapPin,
+  MessageCircle,
+  FlaskConical,
+  HeartHandshake,
+  HeartPulse,
+} from "lucide-react";
 
 /**
  * Franja de confianza. Solo afirma hechos ya presentes en el sitio original:
@@ -30,20 +36,37 @@ const items = [
 
 export function TrustBar() {
   return (
-    <ul className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-10">
-      {items.map((item) => (
-        <li key={item.title} className="flex items-start gap-4">
-          <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-primary-50 text-primary-600">
-            <item.icon className="h-6 w-6" aria-hidden="true" />
-          </span>
-          <div>
-            <h3 className="font-display text-base font-semibold text-ink-900">
-              {item.title}
-            </h3>
-            <p className="mt-1 text-sm leading-relaxed text-ink-500">{item.body}</p>
-          </div>
-        </li>
-      ))}
-    </ul>
+    <div className="flex flex-col gap-10">
+      <div className="flex flex-col items-center gap-4 text-center">
+        <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-primary-50 text-primary-600">
+          <HeartPulse className="h-7 w-7" aria-hidden="true" />
+        </span>
+        <div>
+          <p className="font-display text-2xl font-bold text-ink-900 sm:text-3xl">
+            +5.000 vidas mejoradas
+          </p>
+          <p className="mx-auto mt-2 max-w-xl text-sm leading-relaxed text-ink-500 sm:text-base">
+            Todas estas personas han mejorado su salud significativamente tras
+            usar uno de nuestros productos.
+          </p>
+        </div>
+      </div>
+
+      <ul className="grid grid-cols-1 gap-8 border-t border-line pt-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-10">
+        {items.map((item) => (
+          <li key={item.title} className="flex items-start gap-4">
+            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-primary-50 text-primary-600">
+              <item.icon className="h-6 w-6" aria-hidden="true" />
+            </span>
+            <div>
+              <h3 className="font-display text-base font-semibold text-ink-900">
+                {item.title}
+              </h3>
+              <p className="mt-1 text-sm leading-relaxed text-ink-500">{item.body}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
