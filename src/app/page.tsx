@@ -1,65 +1,328 @@
 import Image from "next/image";
+import Link from "next/link";
+import {
+  ArrowRight,
+  Droplets,
+  MapPin,
+  Wind,
+  Sparkles,
+} from "lucide-react";
+import { Container, Section, SectionHeader } from "@/components/ui/section";
+import { Reveal, RevealGroup, RevealItem } from "@/components/ui/reveal";
+import { VideoEmbed } from "@/components/ui/video-embed";
+import { CtaBanner } from "@/components/ui/cta-banner";
+import { WhatsAppCta } from "@/components/ui/whatsapp-cta";
+import { TrustBar } from "@/components/trust/trust-bar";
+import { ProductCard } from "@/components/product/product-card";
+import { products, productCategories } from "@/data/products";
+import { site, videos } from "@/data/site";
 
-export default function Home() {
+/** Bullets originales de la sección "Somos esencia" */
+const esenciaBullets = [
+  "La pureza del agua que eliges determina la vitalidad con la que vives.",
+  "La verdadera prevención comienza con decisiones conscientes.",
+  "Invertir en salud es una elección inteligente, no un gasto.",
+  "El agua contenida en plástico perdió su vitalidad; el agua viva se elige en casa.",
+];
+
+/** Categorías para la rejilla de exploración (estructura tipo piurify). */
+const categoryMeta: Record<
+  (typeof productCategories)[number],
+  { icon: typeof Droplets; blurb: string; anchor: string }
+> = {
+  "Agua hidrogenada": {
+    icon: Droplets,
+    blurb:
+      "Hidrogenadores y equipos que enriquecen tu agua con hidrógeno molecular en casa.",
+    anchor: "agua-hidrogenada",
+  },
+  "Terapia respiratoria": {
+    icon: Wind,
+    blurb:
+      "Generadores de hidrógeno para inhalación y acompañamiento del bienestar respiratorio.",
+    anchor: "terapia-respiratoria",
+  },
+  "Bienestar y relajación": {
+    icon: Sparkles,
+    blurb:
+      "Dispositivos pensados para la relajación y el cuidado personal con hidrógeno.",
+    anchor: "bienestar-y-relajacion",
+  },
+};
+
+export default function HomePage() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
+    <>
+      {/* ============ HERO ============ */}
+      <section className="relative overflow-hidden bg-mist-50 pb-20 pt-28 sm:pb-28 sm:pt-36 lg:pt-44">
+        <Container className="relative">
+          <div className="grid items-center gap-14 lg:grid-cols-2 lg:gap-16">
+            <div className="animate-fade-up">
+              <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-primary-200 bg-white px-4 py-1.5 text-sm font-medium text-primary-700">
+                <Droplets className="h-4 w-4" aria-hidden="true" />
+                Innovación y bienestar en cada gota
+              </p>
+              <h1 className="font-display text-4xl font-bold leading-[1.06] tracking-tight text-ink-900 sm:text-5xl lg:text-6xl">
+                Hidrógeno para la vida
+              </h1>
+              <p className="mt-6 max-w-lg text-lg leading-relaxed text-ink-500 sm:text-xl">
+                Respira mejor, vive mejor. Conoce la tecnología Hydrocell de
+                hidrógeno molecular para tu agua y tu bienestar.
+              </p>
+              <div className="mt-10 flex flex-col gap-4 sm:flex-row">
+                <WhatsAppCta
+                  label="Pide información"
+                  message="¡Hola! Me gustaría recibir información sobre los productos Hydrocell."
+                />
+                <Link
+                  href="/productos"
+                  className="inline-flex h-14 items-center justify-center gap-2 rounded-btn border border-line bg-white px-8 text-base font-semibold text-ink-900 transition-colors hover:border-primary-500 hover:text-primary-700"
+                >
+                  Ver productos
+                  <ArrowRight className="h-5 w-5" aria-hidden="true" />
+                </Link>
+              </div>
+            </div>
+
+            <div className="relative animate-fade-up-delayed">
+              <div className="relative aspect-[4/3] overflow-hidden rounded-card shadow-card-hover">
+                <Image
+                  src="/images/hero.png"
+                  alt="Mujer respirando con un equipo de terapia de hidrógeno Hydrocell"
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  className="object-cover"
+                />
+              </div>
+              <div className="absolute -bottom-5 left-5 rounded-2xl border border-line bg-white/95 px-5 py-4 shadow-card backdrop-blur sm:left-8">
+                <p className="font-display text-sm font-semibold text-ink-900">
+                  H₂ · Hidrógeno molecular
+                </p>
+                <p className="mt-0.5 text-xs text-ink-500">
+                  El antioxidante más pequeño de la naturaleza
+                </p>
+              </div>
+            </div>
+          </div>
+        </Container>
+      </section>
+
+      {/* ============ CONFIANZA ============ */}
+      <Section tone="white" className="border-y border-line !py-14 sm:!py-16">
+        <TrustBar />
+      </Section>
+
+      {/* ============ EXPLORA POR CATEGORÍA ============ */}
+      <Section tone="white">
+        <SectionHeader
+          eyebrow="Explora por categoría"
+          title="Encuentra la solución para ti"
+          description="Nuestros dispositivos de hidrógeno, organizados según lo que buscas para tu bienestar."
         />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
+        <RevealGroup
+          className="grid grid-cols-1 gap-6 md:grid-cols-3 lg:gap-8"
+          stagger={0.06}
+        >
+          {productCategories.map((category) => {
+            const meta = categoryMeta[category];
+            const count = products.filter((p) => p.category === category).length;
+            const Icon = meta.icon;
+            return (
+              <RevealItem key={category} className="h-full">
+                <Link
+                  href={`/productos#${meta.anchor}`}
+                  className="group flex h-full flex-col rounded-card border border-line bg-white p-8 shadow-card transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-card-hover"
+                >
+                  <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-primary-50 text-primary-600">
+                    <Icon className="h-7 w-7" aria-hidden="true" />
+                  </span>
+                  <h3 className="mt-6 font-display text-xl font-semibold text-ink-900 transition-colors group-hover:text-primary-700">
+                    {category}
+                  </h3>
+                  <p className="mt-3 flex-1 text-sm leading-relaxed text-ink-500">
+                    {meta.blurb}
+                  </p>
+                  <span className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-primary-700">
+                    Ver {count} {count === 1 ? "producto" : "productos"}
+                    <ArrowRight
+                      className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
+                      aria-hidden="true"
+                    />
+                  </span>
+                </Link>
+              </RevealItem>
+            );
+          })}
+        </RevealGroup>
+      </Section>
+
+      {/* ============ SOMOS ESENCIA ============ */}
+      <Section tone="mist">
+        <div className="grid items-center gap-14 lg:grid-cols-2 lg:gap-20">
+          <Reveal className="order-2 lg:order-1">
+            <div className="relative aspect-[4/5] max-h-[560px] w-full overflow-hidden rounded-card shadow-card">
+              <Image
+                src="/images/esencia.png"
+                alt="Hombre bebiendo agua al aire libre durante el atardecer"
+                fill
+                sizes="(max-width: 1024px) 100vw, 50vw"
+                className="object-cover"
+              />
+            </div>
+          </Reveal>
+          <div className="order-1 lg:order-2">
+            <SectionHeader
+              eyebrow="Nuestra filosofía"
+              title="Somos esencia. Somos lo que bebemos."
+              description="Si priorizas tu bienestar y el equilibrio con el entorno, comprendes que:"
+              align="left"
+              className="mb-8"
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+            <RevealGroup className="space-y-5">
+              {esenciaBullets.map((item) => (
+                <RevealItem key={item} className="flex items-start gap-4">
+                  <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary-100 text-primary-700">
+                    <Droplets className="h-4 w-4" aria-hidden="true" />
+                  </span>
+                  <p className="text-base leading-relaxed text-ink-700">{item}</p>
+                </RevealItem>
+              ))}
+            </RevealGroup>
+          </div>
         </div>
-      </main>
-    </div>
+      </Section>
+
+      {/* ============ PRODUCTOS DESTACADOS ============ */}
+      <Section tone="white" id="productos">
+        <SectionHeader
+          eyebrow="Catálogo"
+          title="Nuestros productos"
+          description="Dispositivos de terapia con hidrógeno diseñados para tu bienestar diario."
+        />
+        <RevealGroup
+          className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8"
+          stagger={0.05}
+        >
+          {products.slice(0, 8).map((product) => (
+            <RevealItem key={product.slug} className="h-full">
+              <ProductCard product={product} />
+            </RevealItem>
+          ))}
+        </RevealGroup>
+        <Reveal className="mt-14 text-center">
+          <Link
+            href="/productos"
+            className="inline-flex h-14 items-center justify-center gap-2 rounded-btn border border-line bg-white px-8 text-base font-semibold text-ink-900 transition-colors hover:border-primary-500 hover:text-primary-700"
+          >
+            Ver todos los productos
+            <ArrowRight className="h-5 w-5" aria-hidden="true" />
+          </Link>
+        </Reveal>
+      </Section>
+
+      {/* ============ SOBRE NOSOTROS ============ */}
+      <Section tone="mist">
+        <div className="grid items-center gap-14 lg:grid-cols-2 lg:gap-20">
+          <div>
+            <SectionHeader
+              eyebrow="Sobre nosotros"
+              title="Bienestar integral con el poder del hidrógeno"
+              align="left"
+              className="mb-6"
+            />
+            <Reveal>
+              <p className="text-base leading-relaxed text-ink-700 sm:text-lg">
+                En Hydrocell somos una empresa dedicada al bienestar integral,
+                especializada en purificadores de agua con hidrógeno y terapias
+                respiratorias que promueven una vida más saludable y equilibrada.
+              </p>
+              <p className="mt-5 text-base leading-relaxed text-ink-700 sm:text-lg">
+                Nuestra misión es acercar a las personas a soluciones innovadoras
+                y naturales que fortalezcan la salud, aumenten la energía y
+                mejoren la calidad de vida. Creemos que respirar y consumir
+                pureza es el primer paso para vivir plenamente.
+              </p>
+              <Link
+                href="/quienes_somos"
+                className="mt-8 inline-flex h-14 items-center gap-2 rounded-btn bg-primary-600 px-7 text-base font-semibold text-white shadow-sm transition-[background-color,box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:bg-primary-700 hover:shadow-md"
+              >
+                Conócenos
+                <ArrowRight className="h-5 w-5" aria-hidden="true" />
+              </Link>
+            </Reveal>
+          </div>
+          <Reveal delay={0.1}>
+            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-card shadow-card">
+              <Image
+                src="/images/nosotros.jpg"
+                alt="Técnico de Hydrocell ensamblando un generador de hidrógeno en el taller de Medellín"
+                fill
+                sizes="(max-width: 1024px) 100vw, 50vw"
+                className="object-cover"
+              />
+            </div>
+          </Reveal>
+        </div>
+      </Section>
+
+      {/* ============ VIDEO ============ */}
+      <Section tone="white">
+        <SectionHeader
+          eyebrow="Conócenos en video"
+          title="Descubre el poder del hidrógeno"
+        />
+        <Reveal className="mx-auto max-w-4xl">
+          <VideoEmbed
+            youtubeId={videos.home}
+            title="Hydrocell — Hidrógeno para la vida"
+          />
+        </Reveal>
+      </Section>
+
+      {/* ============ VISÍTANOS ============ */}
+      <Section tone="mist" id="visitanos">
+        <SectionHeader eyebrow="Nuestra sede" title="¡Visítanos!" />
+        <Reveal>
+          <div className="overflow-hidden rounded-card border border-line bg-white shadow-card">
+            <iframe
+              src={`https://www.google.com/maps?q=${site.mapCoords.lat},${site.mapCoords.lng}&z=16&output=embed`}
+              title="Mapa de la sede de Hydrocell en Medellín"
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              className="h-[320px] w-full border-0 sm:h-[420px]"
+            />
+            <div className="flex flex-col items-start gap-4 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
+              <div className="flex items-start gap-3">
+                <MapPin
+                  className="mt-0.5 h-5 w-5 shrink-0 text-primary-600"
+                  aria-hidden="true"
+                />
+                <p className="text-sm leading-relaxed text-ink-700 sm:text-base">
+                  {site.address}
+                </p>
+              </div>
+              <a
+                href={`https://www.google.com/maps/search/?api=1&query=${site.mapCoords.lat},${site.mapCoords.lng}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex h-12 shrink-0 items-center gap-2 rounded-btn border border-line bg-white px-6 text-sm font-semibold text-ink-900 transition-colors hover:border-primary-500 hover:text-primary-700"
+              >
+                Cómo llegar
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </a>
+            </div>
+          </div>
+        </Reveal>
+      </Section>
+
+      {/* ============ CTA FINAL ============ */}
+      <CtaBanner
+        headline="¿Listo para transformar tu agua y tu bienestar?"
+        sub="Escríbenos por WhatsApp y te asesoramos de forma personalizada sobre el hidrógeno molecular y nuestros dispositivos."
+        buttonLabel="Pide información"
+        message="¡Hola! Me gustaría recibir información sobre los productos Hydrocell."
+      />
+    </>
   );
 }

@@ -1,26 +1,107 @@
+/* Hallmark · macrostructure: Marquee Hero (modular info flow) · tone: modern-minimal clinical
+ * theme: studied-DNA (source: piurify.com) · paper white · accent Hydrocell turquesa #1EA4B8 + verde #58C58A
+ * display: geometric sans (Poppins) · body: grotesque (Inter) · nav: N1b · footer: Ft3-index
+ * studied: yes · DNA-source: url (public reference for own brand) · sitio informativo, CTAs solo WhatsApp
+ * pre-emit critique: P5 H5 E4 S4 R5 V4
+ */
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@theme {
+  /* Marca Hydrocell — turquesa / verde agua sobre base clínica clara */
+  --color-primary-50: #ecfbfd;
+  --color-primary-100: #d5f5f9;
+  --color-primary-200: #aeebf3;
+  --color-primary-300: #79dbe9;
+  --color-primary-400: #45ccdd;
+  --color-primary-500: #33c4d6;
+  --color-primary-600: #1ea4b8;
+  --color-primary-700: #157f90;
+  --color-primary-800: #12626f;
+  --color-primary-900: #0e4c57;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --color-secondary-50: #effaf3;
+  --color-secondary-100: #d9f2e3;
+  --color-secondary-200: #b5e5ca;
+  --color-secondary-300: #86d3ab;
+  --color-secondary-400: #58c58a;
+  --color-secondary-500: #3aa96f;
+  --color-secondary-600: #2b8758;
+  --color-secondary-700: #256c49;
+  --color-secondary-800: #20563c;
+  --color-secondary-900: #1b4732;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  --color-ink-900: #0b2027;
+  --color-ink-700: #24404b;
+  --color-ink-500: #4b626c;
+  --color-ink-400: #6b7f88;
+  --color-ink-300: #9cabb2;
+
+  --color-mist-50: #f7fafb;
+  --color-mist-100: #eef4f6;
+  --color-mist-200: #e2ebee;
+
+  /* Línea hairline semántica (modern-minimal: bordes finos, no sombras pesadas) */
+  --color-line: #e2ebee;
+
+  --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-poppins), var(--font-inter), system-ui, sans-serif;
+
+  --radius-btn: 10px;
+  --radius-card: 18px;
+
+  /* Sombras planas y sutiles (estilo clínico piurify: hairline + halo tenue) */
+  --shadow-card: 0 1px 2px rgb(11 32 39 / 0.03), 0 1px 12px -6px rgb(11 32 39 / 0.06);
+  --shadow-card-hover: 0 2px 4px rgb(11 32 39 / 0.04), 0 18px 36px -16px rgb(20 130 148 / 0.16);
+  --shadow-cta: 0 10px 30px -12px rgb(20 130 148 / 0.5);
+
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-fade-up: fade-up 0.7s cubic-bezier(0.21, 0.47, 0.32, 0.98) both;
+  --animate-fade-up-delayed: fade-up 0.7s cubic-bezier(0.21, 0.47, 0.32, 0.98) 0.15s both;
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-14px); }
+  }
+
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
   }
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: #ffffff;
+  color: var(--color-ink-900);
+  font-family: var(--font-sans);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--color-primary-100);
+  color: var(--color-ink-900);
+}
+
+/* Focus visible accesible y consistente */
+:focus-visible {
+  outline: 2px solid var(--color-primary-600);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
