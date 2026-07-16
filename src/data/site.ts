@@ -13,7 +13,7 @@ export const whatsappLink = (message: string = WHATSAPP_MESSAGE) =>
 export const site = {
   name: "Hydrocell",
   legalName: "HYDROCELL S.A.S.",
-  title: "Hydrocell respiratorio",
+  title: "Hydrocell Salud",
   description:
     "Hydrocell es innovación y bienestar en cada gota. Somos una empresa dedicada a mejorar tu salud a través del poder del hidrógeno, ofreciéndote agua más pura, ligera y revitalizante. Nuestro propósito es simple pero transformador: ayudarte a prevenir antes que curar, potenciando tu energía, fortaleciendo tu sistema inmune y elevando tu calidad de vida de forma natural.\n\nCon Hydrocell, hidratarse deja de ser rutina: se convierte en un impulso para tu salud.",
   url: "https://hydrocellrespiratorio.now.site",
