@@ -190,7 +190,7 @@ export default async function ProductPage({
                     className="h-5 w-5 shrink-0 text-secondary-500"
                     aria-hidden="true"
                   />
-                  Sede física en Laureles – Estadio, Medellín
+                  Sedes físicas en Medellín e Itagüí
                 </li>
                 <li className="flex items-center gap-3 text-sm text-ink-500">
                   <FlaskConical
