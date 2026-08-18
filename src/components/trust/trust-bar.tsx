@@ -8,8 +8,8 @@ import {
 
 /**
  * Franja de confianza. Solo afirma hechos ya presentes en el sitio original:
- * atención por WhatsApp, sedes físicas en Medellín e Itagüí, empresa
- * colombiana y enfoque en evidencia científica (página propia del sitio).
+ * atención por WhatsApp, sede física en Medellín, empresa colombiana y
+ * enfoque en evidencia científica (página propia del sitio).
  */
 const items = [
   {
@@ -19,8 +19,8 @@ const items = [
   },
   {
     icon: MapPin,
-    title: "Sedes físicas",
-    body: "Visítanos en Laureles – Estadio y EDS Primax (Medellín) o en Itagüí.",
+    title: "Sede física en Medellín",
+    body: "Visítanos en Laureles – Estadio, Medellín, Colombia.",
   },
   {
     icon: FlaskConical,

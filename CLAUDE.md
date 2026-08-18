@@ -138,7 +138,7 @@ hydrocell-web/
 │  │  ├─ product/  # product-card (informativa, sin carrito)
 │  │  └─ trust/    # trust-bar
 │  ├─ data/
-│  │  ├─ site.ts     # WhatsApp, sedes/mapas, redes, nav, valores, evidencia, videos
+│  │  ├─ site.ts     # WhatsApp, dirección, redes, nav, valores, evidencia, videos
 │  │  └─ products.ts # 12 productos con textos originales verbatim
 │  └─ lib/utils.ts   # cn()
 └─ scripts/          # utilidades de verificación (puppeteer-core + Edge local):
@@ -195,7 +195,7 @@ hydrocell-web/
   `priority` solo en hero/PDP above-the-fold).
 - **Videos lazy**: `video-embed.tsx` solo carga miniatura; el iframe de
   YouTube/Vimeo se inyecta al hacer clic (ahorra ~1MB inicial).
-- Mapas de Google como iframes con `loading="lazy"` (uno por sede).
+- Mapa de Google como iframe con `loading="lazy"`.
 - Fuentes self-hosted con `next/font` (sin peticiones a Google); Poppins
   limitada a 3 pesos.
 - **Heros animados con CSS puro** (`animate-fade-up` en `globals.css`), no
@@ -268,36 +268,6 @@ sitio informativo con CTAs solo a WhatsApp:
 6. **Verificación.** `next build` OK (22 rutas SSG); ESLint limpio en `src/`
    (los errores restantes son de `scripts/` de diagnóstico, preexistentes).
 
-## 11.c Tres sedes en el mapa (2026-08-17)
-
-El negocio pasa de una sede a tres. Se generaliza todo lo que estaba atado a
-una sola dirección:
-
-1. **`data/site.ts` → `locations`.** Nuevo array de sedes (`id`, `name`,
-   `city`, `address`, `mapQuery`) + helpers `mapEmbedSrc()` y `mapLinkHref()`.
-   `site.address` ahora apunta a `locations[0].address` (sede principal), así
-   que no hay direcciones duplicadas. Sedes actuales:
-   - **Laureles – Estadio** — Cl. 34 #65c-1 (la de siempre).
-   - **EDS Primax** — Cra. 47 #64a-125, Medellín.
-   - **Itagüí** — Cra. 50A #45-46.
-2. **Home (`app/page.tsx`).** La sección `#visitanos` pasa de un mapa único a
-   una rejilla `1 → 3` columnas: una tarjeta por sede con su iframe de Google
-   Maps (`loading="lazy"`), nombre, dirección y botón "Cómo llegar".
-   Eyebrow "Nuestras sedes".
-3. **Footer.** La columna "Visítanos" lista las tres sedes, cada una enlazada
-   a Google Maps.
-4. **Copy de confianza.** `trust/trust-bar.tsx` y la ficha de producto pasan a
-   "Sedes físicas en Medellín e Itagüí".
-5. **Geocodificación.** `mapQuery` admite coordenadas o texto libre. Se usan
-   coordenadas donde el geocodificador de Google falla: para
-   `Cra. 47 #64a-125` Google devuelve el barrio Andalucía, así que la sede
-   Primax se fija a `6.2599,-75.5588` (Carrera 47 entre calles 64 y 65, la
-   cuadra que corresponde a la nomenclatura). Laureles conserva sus
-   coordenadas; Itagüí sí resuelve bien por dirección.
-6. **Verificación.** `next build` OK (22 rutas SSG), ESLint limpio en `src/`,
-   los 3 mapas cargan con pin en móvil (390px) y desktop (1440px), sin
-   overflow horizontal de 320px a 2560px.
-
 ## 12. Pendientes
 
 - [x] **Logo real** colocado (`public/images/logo.png`; `layout/logo.tsx` usa
@@ -319,9 +289,6 @@ una sola dirección:
 - [ ] Definir dominio final y actualizar `site.url`.
 - [ ] Favicon/OG image de marca (hoy usa el favicon por defecto).
 - [ ] Confirmar el número/mensaje de WhatsApp definitivos en `data/site.ts`.
-- [ ] Confirmar el pin exacto de la sede **EDS Primax** (hoy fijado a
-      `6.2599,-75.5588` desde la nomenclatura, porque Google geocodifica mal
-      esa dirección) y los nombres públicos de las 3 sedes en `locations`.
 
 > Nota: el carrito, la pasarela de pago y los precios **quedan fuera de
 > alcance** — el sitio es informativo y convierte por WhatsApp.

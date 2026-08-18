@@ -25,12 +25,7 @@ import { WhatsAppCta } from "@/components/ui/whatsapp-cta";
 import { TrustBar } from "@/components/trust/trust-bar";
 import { ProductCard } from "@/components/product/product-card";
 import { products, productCategories } from "@/data/products";
-import {
-  locations,
-  mapEmbedSrc,
-  mapLinkHref,
-  videos,
-} from "@/data/site";
+import { site, videos } from "@/data/site";
 
 /** Bullets originales de la sección "Somos esencia" */
 const esenciaBullets = [
@@ -440,52 +435,38 @@ export default function HomePage() {
 
       {/* ============ VISÍTANOS ============ */}
       <Section tone="mist" id="visitanos">
-        <SectionHeader
-          eyebrow="Nuestras sedes"
-          title="¡Visítanos!"
-          description="Estamos en tres puntos del Valle de Aburrá. Acércate a la sede que te quede más cerca y conoce los equipos en persona."
-        />
-        <RevealGroup className="grid gap-8 lg:grid-cols-3">
-          {locations.map((location) => (
-            <RevealItem
-              key={location.id}
-              className="flex h-full flex-col overflow-hidden rounded-card border border-line bg-white shadow-card"
-            >
-              <iframe
-                src={mapEmbedSrc(location.mapQuery)}
-                title={`Mapa de la sede de Hydrocell en ${location.name}`}
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-                className="h-[260px] w-full border-0 sm:h-[300px]"
-              />
-              <div className="flex flex-1 flex-col gap-5 p-6 sm:p-7">
-                <div className="flex items-start gap-3">
-                  <MapPin
-                    className="mt-0.5 h-5 w-5 shrink-0 text-primary-600"
-                    aria-hidden="true"
-                  />
-                  <div>
-                    <h3 className="font-display text-lg font-semibold text-ink-900">
-                      {location.name}
-                    </h3>
-                    <p className="mt-1 text-sm leading-relaxed text-ink-500">
-                      {location.address}
-                    </p>
-                  </div>
-                </div>
-                <a
-                  href={mapLinkHref(location.mapQuery)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-auto inline-flex h-12 w-full items-center justify-center gap-2 rounded-btn border border-line bg-white px-6 text-sm font-semibold text-ink-900 transition-colors hover:border-primary-500 hover:text-primary-700"
-                >
-                  Cómo llegar
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </a>
+        <SectionHeader eyebrow="Nuestra sede" title="¡Visítanos!" />
+        <Reveal>
+          <div className="overflow-hidden rounded-card border border-line bg-white shadow-card">
+            <iframe
+              src={`https://www.google.com/maps?q=${site.mapCoords.lat},${site.mapCoords.lng}&z=16&output=embed`}
+              title="Mapa de la sede de Hydrocell en Medellín"
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              className="h-[320px] w-full border-0 sm:h-[420px]"
+            />
+            <div className="flex flex-col items-start gap-4 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
+              <div className="flex items-start gap-3">
+                <MapPin
+                  className="mt-0.5 h-5 w-5 shrink-0 text-primary-600"
+                  aria-hidden="true"
+                />
+                <p className="text-sm leading-relaxed text-ink-700 sm:text-base">
+                  {site.address}
+                </p>
               </div>
-            </RevealItem>
-          ))}
-        </RevealGroup>
+              <a
+                href={`https://www.google.com/maps/search/?api=1&query=${site.mapCoords.lat},${site.mapCoords.lng}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex h-12 shrink-0 items-center gap-2 rounded-btn border border-line bg-white px-6 text-sm font-semibold text-ink-900 transition-colors hover:border-primary-500 hover:text-primary-700"
+              >
+                Cómo llegar
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </a>
+            </div>
+          </div>
+        </Reveal>
       </Section>
 
       {/* ============ CTA FINAL ============ */}

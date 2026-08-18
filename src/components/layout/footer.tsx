@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { MapPin } from "lucide-react";
-import { locations, mapLinkHref, nav, site, whatsappLink } from "@/data/site";
+import { nav, site, whatsappLink } from "@/data/site";
 import { Logo } from "@/components/layout/logo";
 import { Container } from "@/components/ui/section";
 import { WhatsAppIcon } from "@/components/ui/whatsapp-cta";
@@ -80,29 +80,18 @@ export function Footer() {
             <h3 className="mb-5 text-sm font-semibold uppercase tracking-wider text-ink-900">
               Visítanos
             </h3>
-            <ul className="space-y-4">
-              {locations.map((location) => (
-                <li key={location.id}>
-                  <a
-                    href={mapLinkHref(location.mapQuery)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group flex items-start gap-3 text-sm leading-relaxed text-ink-500 transition-colors hover:text-primary-700"
-                  >
-                    <MapPin
-                      className="mt-0.5 h-5 w-5 shrink-0 text-primary-600"
-                      aria-hidden="true"
-                    />
-                    <span>
-                      <span className="block font-semibold text-ink-900 transition-colors group-hover:text-primary-700">
-                        {location.name}
-                      </span>
-                      {location.address}
-                    </span>
-                  </a>
-                </li>
-              ))}
-            </ul>
+            <a
+              href={`https://www.google.com/maps/search/?api=1&query=${site.mapCoords.lat},${site.mapCoords.lng}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group flex items-start gap-3 text-sm leading-relaxed text-ink-500 transition-colors hover:text-primary-700"
+            >
+              <MapPin
+                className="mt-0.5 h-5 w-5 shrink-0 text-primary-600"
+                aria-hidden="true"
+              />
+              <span>{site.address}</span>
+            </a>
           </div>
 
           {/* Contacto */}
