@@ -39,3 +39,10 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Archivos de Claude (solo locales)
+CLAUDE.md
+AGENTS.md
+.claude/
+.agents/
+*.whtt
